@@ -55,7 +55,6 @@ A complete, self-contained HTML implementation of a highly responsive, interacti
 ├── index.html          # Main HTML file with complete structure
 ├── styles.css          # Comprehensive CSS with theming and animations
 ├── script.js           # JavaScript for all interactive functionality
-├── server.js           # Simple Node.js server for testing
 └── README.md           # This documentation file
 ```
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,22 +16,29 @@
       <!-- First Column - Icon Navigation -->
       <div class="sidebar-column-1" id="sidebarColumn1">
         <div class="sidebar-header">
-          <i class="fa-brands fa-blogger"></i>
+          <div class="sidebar-logo">
+            <i class="fa-brands fa-blogger"></i>
+          </div>
         </div>
 
         <nav class="sidebar-nav">
           <div class="nav-item active" data-target="dashboard">
             <i class="fas fa-chart-line"></i>
+            <span class="nav-text">Dashboard</span>
           </div>
           <div class="nav-item" data-target="analytics">
             <i class="fa-solid fa-clipboard-list"></i>
+            <span class="nav-text">Analytics</span>
           </div>
         </nav>
 
         <div class="sidebar-footer">
-          <div class="theme-toggle" id="themeToggle">
-            <i class="fas fa-moon"></i>
-            <span class="nav-text">Dark Mode</span>
+          <div class="nav-item" data-target="settings">
+            <i class="fa-solid fa-gear"></i>
+            <span class="nav-text">Settings</span>
+          </div>
+          <div class="theme-toggle" id="themeToggle" title="Toggle theme">
+            <i class="fas fa-sun"></i>
           </div>
         </div>
       </div>
@@ -39,21 +46,16 @@
       <!-- Second Column - Content Panel -->
       <div class="sidebar-column-2 expanded" id="sidebarColumn2">
         <div class="column-header">
-          <i class="fas fa-chart-line column-icon" id="columnIcon"></i>
           <button class="expand-btn" id="expandBtn" title="Expand panel">
             <i class="fas fa-chevron-right"></i>
           </button>
+          <h3 id="columnTitle">Dashboard</h3>
           <button class="collapse-btn" id="collapseBtn">
             <i class="fas fa-chevron-left"></i>
           </button>
-          <h3 id="columnTitle">Dashboard</h3>
         </div>
 
         <div class="search-container">
-          <i
-            class="fas fa-search search-icon-collapsed"
-            id="searchIconCollapsed"
-          ></i>
           <input type="text" placeholder="Search..." class="search-input" />
           <i class="fas fa-search search-icon"></i>
         </div>
@@ -64,108 +66,199 @@
             <div
               class="content-icon-item active"
               data-section="dashboard"
+              title="Overview"
+            >
+              <i class="fas fa-eye"></i>
+            </div>
+            <div
+              class="content-icon-item"
+              data-section="dashboard"
+              title="Executive Summary"
+            >
+              <i class="fas fa-th"></i>
+            </div>
+            <div
+              class="content-icon-item"
+              data-section="dashboard"
               title="Operations Dashboard"
             >
-              <i class="fas fa-cogs"></i>
-            </div>
-            <div
-              class="content-icon-item"
-              data-section="dashboard"
-              title="Financial Dashboard"
-            >
-              <i class="fas fa-chart-pie"></i>
-            </div>
-            <div
-              class="content-icon-item"
-              data-section="dashboard"
-              title="Weekly Reports"
-            >
-              <i class="fas fa-calendar-week"></i>
+              <i class="fas fa-clipboard-list"></i>
             </div>
             <div
               class="content-icon-item"
               data-section="analytics"
-              title="Traffic Analytics"
+              title="Financial Dashboard"
             >
               <i class="fas fa-chart-line"></i>
             </div>
             <div
               class="content-icon-item"
               data-section="reports"
-              title="PDF Reports"
+              title="Weekly Reports"
             >
-              <i class="fas fa-file-pdf"></i>
+              <i class="fas fa-clipboard"></i>
             </div>
             <div
               class="content-icon-item"
               data-section="settings"
-              title="Account Settings"
+              title="Performance Metrics"
             >
-              <i class="fas fa-user-cog"></i>
+              <i class="fas fa-star"></i>
             </div>
           </div>
 
           <!-- Dashboard Content -->
           <div class="content-section active" id="dashboard-content">
-            <div class="collapsible-section">
-              <div class="section-header" data-toggle="operations">
-                <i class="fas fa-chevron-right toggle-icon"></i>
-                <span>Operations Dashboard</span>
+            <!-- Dashboard Types Section -->
+            <div class="task-section">
+              <div class="section-title">Dashboard Types</div>
+
+              <div class="task-item">
+                <i class="fas fa-eye task-icon"></i>
+                <span class="task-text">Overview</span>
               </div>
-              <div class="section-content" id="operations">
-                <div class="content-item">
-                  <i class="fas fa-server"></i>
-                  <span>Server Status</span>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="executive-summary">
+                  <i class="fas fa-th task-icon"></i>
+                  <span class="task-text">Executive Summary</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
                 </div>
-                <div class="content-item">
-                  <i class="fas fa-database"></i>
-                  <span>Database Health</span>
+                <div class="section-content collapsed" id="executive-summary">
+                  <div class="task-item sub-item">
+                    <span>Key Performance Indicators</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Monthly Overview</span>
+                  </div>
                 </div>
-                <div class="content-item">
-                  <i class="fas fa-network-wired"></i>
-                  <span>Network Monitor</span>
+              </div>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="operations-dashboard">
+                  <i class="fas fa-clipboard-list task-icon"></i>
+                  <span class="task-text">Operations Dashboard</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div
+                  class="section-content collapsed"
+                  id="operations-dashboard"
+                >
+                  <div class="task-item sub-item">
+                    <span>Server Status</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>System Health</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="financial-dashboard">
+                  <i class="fas fa-chart-line task-icon"></i>
+                  <span class="task-text">Financial Dashboard</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="section-content collapsed" id="financial-dashboard">
+                  <div class="task-item sub-item">
+                    <span>Revenue Tracking</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Expense Analysis</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="collapsible-section">
-              <div class="section-header" data-toggle="financial">
-                <i class="fas fa-chevron-right toggle-icon"></i>
-                <span>Financial Dashboard</span>
+            <!-- Report Summaries Section -->
+            <div class="task-section">
+              <div class="section-title">Report Summaries</div>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="weekly-reports">
+                  <i class="fas fa-clipboard task-icon"></i>
+                  <span class="task-text">Weekly Reports</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="section-content collapsed" id="weekly-reports">
+                  <div class="task-item sub-item">
+                    <span>This Week Summary</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Previous Week Comparison</span>
+                  </div>
+                </div>
               </div>
-              <div class="section-content" id="financial">
-                <div class="content-item">
-                  <i class="fas fa-dollar-sign"></i>
-                  <span>Revenue</span>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="monthly-insights">
+                  <i class="fas fa-star task-icon"></i>
+                  <span class="task-text">Monthly Insights</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
                 </div>
-                <div class="content-item">
-                  <i class="fas fa-chart-pie"></i>
-                  <span>Expenses</span>
+                <div class="section-content collapsed" id="monthly-insights">
+                  <div class="task-item sub-item">
+                    <span>Trend Analysis</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Performance Metrics</span>
+                  </div>
                 </div>
-                <div class="content-item">
-                  <i class="fas fa-credit-card"></i>
-                  <span>Transactions</span>
+              </div>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="quarterly-analysis">
+                  <i class="fas fa-eye task-icon"></i>
+                  <span class="task-text">Quarterly Analysis</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="section-content collapsed" id="quarterly-analysis">
+                  <div class="task-item sub-item">
+                    <span>Q1 Performance</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Growth Projections</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="collapsible-section">
-              <div class="section-header" data-toggle="reports">
-                <i class="fas fa-chevron-right toggle-icon"></i>
-                <span>Weekly Reports</span>
+            <!-- Business Intelligence Section -->
+            <div class="task-section">
+              <div class="section-title">Business Intelligence</div>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="performance-metrics">
+                  <i class="fas fa-clipboard task-icon"></i>
+                  <span class="task-text">Performance Metrics</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="section-content collapsed" id="performance-metrics">
+                  <div class="task-item sub-item">
+                    <span>KPI Dashboard</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Benchmark Analysis</span>
+                  </div>
+                </div>
               </div>
-              <div class="section-content" id="reports">
-                <div class="content-item">
-                  <i class="fas fa-calendar-week"></i>
-                  <span>This Week</span>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="predictive-analytics">
+                  <i class="fas fa-chart-line task-icon"></i>
+                  <span class="task-text">Predictive Analytics</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
                 </div>
-                <div class="content-item">
-                  <i class="fas fa-calendar-alt"></i>
-                  <span>Last Week</span>
-                </div>
-                <div class="content-item">
-                  <i class="fas fa-download"></i>
-                  <span>Download Report</span>
+                <div
+                  class="section-content collapsed"
+                  id="predictive-analytics"
+                >
+                  <div class="task-item sub-item">
+                    <span>Forecast Models</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Risk Assessment</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -173,33 +266,109 @@
 
           <!-- Analytics Content -->
           <div class="content-section" id="analytics-content">
-            <div class="content-item">
-              <i class="fas fa-chart-line"></i>
-              <span>Traffic Analytics</span>
-            </div>
-            <div class="content-item">
-              <i class="fas fa-users"></i>
-              <span>User Behavior</span>
-            </div>
-            <div class="content-item">
-              <i class="fas fa-mouse-pointer"></i>
-              <span>Click Tracking</span>
-            </div>
-          </div>
+            <!-- Quick Actions Section -->
+            <div class="task-section">
+              <div class="section-title">Quick Actions</div>
 
-          <!-- Reports Content -->
-          <div class="content-section" id="reports-content">
-            <div class="content-item">
-              <i class="fas fa-file-pdf"></i>
-              <span>PDF Reports</span>
+              <div class="task-item">
+                <i class="fas fa-plus task-icon"></i>
+                <span class="task-text">New task</span>
+              </div>
+
+              <div class="task-item">
+                <i class="fas fa-filter task-icon"></i>
+                <span class="task-text">Filter tasks</span>
+              </div>
             </div>
-            <div class="content-item">
-              <i class="fas fa-file-excel"></i>
-              <span>Excel Reports</span>
+
+            <!-- My Tasks Section -->
+            <div class="task-section">
+              <div class="section-title">My Tasks</div>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="due-today">
+                  <i class="fas fa-clock task-icon"></i>
+                  <span class="task-text">Due today</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="section-content collapsed" id="due-today">
+                  <div class="task-item sub-item">
+                    <span>Review project proposal</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Update documentation</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="in-progress">
+                  <i class="fas fa-spinner task-icon"></i>
+                  <span class="task-text">In progress</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="section-content collapsed" id="in-progress">
+                  <div class="task-item sub-item">
+                    <span>Design new feature</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Code review</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="completed">
+                  <i class="fas fa-check-circle task-icon"></i>
+                  <span class="task-text">Completed</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="section-content collapsed" id="completed">
+                  <div class="task-item sub-item">
+                    <span>Setup development environment</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Initial project setup</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="content-item">
-              <i class="fas fa-calendar"></i>
-              <span>Scheduled Reports</span>
+
+            <!-- Other Section -->
+            <div class="task-section">
+              <div class="section-title">Other</div>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="priority-tasks">
+                  <i class="fas fa-bookmark task-icon"></i>
+                  <span class="task-text">Priority tasks</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="section-content collapsed" id="priority-tasks">
+                  <div class="task-item sub-item">
+                    <span>Critical bug fix</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Client presentation</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="collapsible-section">
+                <div class="section-header" data-toggle="archived">
+                  <i class="fas fa-archive task-icon"></i>
+                  <span class="task-text">Archived</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="section-content collapsed" id="archived">
+                  <div class="task-item sub-item">
+                    <span>Old project files</span>
+                  </div>
+                  <div class="task-item sub-item">
+                    <span>Completed milestones</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -218,49 +387,11 @@
               <span>Appearance</span>
             </div>
           </div>
-
-          <!-- Users Content -->
-          <div class="content-section" id="users-content">
-            <div class="content-item">
-              <i class="fas fa-user-plus"></i>
-              <span>Add User</span>
-            </div>
-            <div class="content-item">
-              <i class="fas fa-users-cog"></i>
-              <span>Manage Users</span>
-            </div>
-            <div class="content-item">
-              <i class="fas fa-user-shield"></i>
-              <span>Permissions</span>
-            </div>
-          </div>
-
-          <!-- Notifications Content -->
-          <div class="content-section" id="notifications-content">
-            <div class="content-item">
-              <i class="fas fa-bell"></i>
-              <span>All Notifications</span>
-            </div>
-            <div class="content-item">
-              <i class="fas fa-bell-slash"></i>
-              <span>Muted</span>
-            </div>
-            <div class="content-item">
-              <i class="fas fa-cog"></i>
-              <span>Settings</span>
-            </div>
-          </div>
         </div>
       </div>
     </div>
 
-    <main class="main-content">
-      <h1>Main Content Area</h1>
-      <p>
-        This is the main content area. The sidebar can be toggled and will
-        overlay on smaller screens.
-      </p>
-    </main>
+    <main class="main-content"></main>
 
     <script src="script.js"></script>
   </body>

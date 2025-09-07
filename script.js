@@ -10,7 +10,7 @@ class SidebarManager {
         this.navItems = document.querySelectorAll('.nav-item');
         this.contentSections = document.querySelectorAll('.content-section');
         this.columnTitle = document.getElementById('columnTitle');
-        this.columnIcon = document.getElementById('columnIcon');
+        // this.columnIcon = document.getElementById('columnIcon');
         this.searchIconCollapsed = document.getElementById('searchIconCollapsed');
         this.sectionHeaders = document.querySelectorAll('.section-header');
         this.sidebarContainer = document.querySelector('.sidebar-container');
@@ -19,7 +19,7 @@ class SidebarManager {
 
         this.isColumn1Expanded = false;
         this.isColumn2Expanded = true; // Start with column 2 expanded
-        this.currentTheme = 'light';
+        this.currentTheme = 'dark';
         this.currentNavTarget = 'dashboard';
         
         this.init();
@@ -41,6 +41,7 @@ class SidebarManager {
         this.collapseBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             this.toggleColumn2();
+            this.searchInput.style.display = 'none';
         });
 
         // Expand button for second column
@@ -162,7 +163,7 @@ class SidebarManager {
         const navText = navItem.querySelector('.nav-text').textContent;
         const navIcon = navItem.querySelector('i').className;
         this.columnTitle.textContent = navText;
-        this.columnIcon.className = navIcon;
+        // this.columnIcon.className = navIcon;
 
         // Show corresponding content section
         this.showContentSection(target);
@@ -198,18 +199,20 @@ class SidebarManager {
         const toggleIcon = header.querySelector('.toggle-icon');
         const targetId = header.getAttribute('data-toggle');
         const content = document.getElementById(targetId);
-        
+
         if (content) {
-            const isExpanded = content.classList.contains('expanded');
-            
-            if (isExpanded) {
-                content.classList.remove('expanded');
-                header.classList.remove('expanded');
-                content.style.maxHeight = '0';
-            } else {
-                content.classList.add('expanded');
+            const isCollapsed = content.classList.contains('collapsed');
+
+            if (isCollapsed) {
+                content.classList.remove('collapsed');
                 header.classList.add('expanded');
+                toggleIcon.classList.add('rotated');
                 content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+                content.classList.add('collapsed');
+                header.classList.remove('expanded');
+                toggleIcon.classList.remove('rotated');
+                content.style.maxHeight = '0';
             }
         }
     }
@@ -331,22 +334,38 @@ class SearchManager {
     constructor() {
         this.searchInput = document.querySelector('.search-input');
         this.contentItems = document.querySelectorAll('.content-item');
+        this.taskItems = document.querySelectorAll('.task-item');
         this.init();
     }
-    
+
     init() {
         this.searchInput.addEventListener('input', (e) => {
             this.handleSearch(e.target.value);
         });
     }
-    
+
     handleSearch(query) {
         const searchTerm = query.toLowerCase().trim();
-        
+
+        // Search through content items
         this.contentItems.forEach(item => {
             const text = item.textContent.toLowerCase();
             const parent = item.closest('.content-section');
-            
+
+            if (parent && parent.classList.contains('active')) {
+                if (searchTerm === '' || text.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            }
+        });
+
+        // Search through task items
+        this.taskItems.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            const parent = item.closest('.content-section');
+
             if (parent && parent.classList.contains('active')) {
                 if (searchTerm === '' || text.includes(searchTerm)) {
                     item.style.display = 'flex';
