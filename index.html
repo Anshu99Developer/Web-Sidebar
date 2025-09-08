@@ -8,11 +8,11 @@
     <!-- Font Awesome for icons -->
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
   </head>
   <body>
-    <div class="sidebar-container">
+    <div class="sidebar-container" id="sidebarContainer">
       <!-- First Column - Icon Navigation -->
       <div class="sidebar-column-1" id="sidebarColumn1">
         <div class="sidebar-header">
@@ -44,7 +44,7 @@
       </div>
 
       <!-- Second Column - Content Panel -->
-      <div class="sidebar-column-2 expanded" id="sidebarColumn2">
+      <div class="sidebar-column-2" id="sidebarColumn2">
         <div class="column-header">
           <button class="expand-btn" id="expandBtn" title="Expand panel">
             <i class="fas fa-chevron-right"></i>
@@ -63,47 +63,76 @@
         <div class="content-panel" id="contentPanel">
           <!-- Collapsed Icons -->
           <div class="content-icons-collapsed" id="contentIconsCollapsed">
-            <div
-              class="content-icon-item active"
-              data-section="dashboard"
-              title="Overview"
-            >
-              <i class="fas fa-eye"></i>
+            <!-- Dashboard Icons -->
+            <div class="icon-group active" data-nav="dashboard">
+              <div class="content-icon-item active">
+                <i class="fas fa-eye"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-th"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-clipboard-list"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-clipboard"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-star"></i>
+              </div>
             </div>
-            <div
-              class="content-icon-item"
-              data-section="dashboard"
-              title="Executive Summary"
-            >
-              <i class="fas fa-th"></i>
+
+            <!-- Analytics Icons -->
+            <div class="icon-group" data-nav="analytics">
+              <div class="content-icon-item active">
+                <i class="fas fa-plus task-icon"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-filter task-icon"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-clock task-icon"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-spinner task-icon"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-check-circle task-icon"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-bookmark task-icon"></i>
+              </div>
+              <div class="content-icon-item">
+                <i class="fas fa-archive task-icon"></i>
+              </div>
             </div>
-            <div
-              class="content-icon-item"
-              data-section="dashboard"
-              title="Operations Dashboard"
-            >
-              <i class="fas fa-clipboard-list"></i>
-            </div>
-            <div
-              class="content-icon-item"
-              data-section="analytics"
-              title="Financial Dashboard"
-            >
-              <i class="fas fa-chart-line"></i>
-            </div>
-            <div
-              class="content-icon-item"
-              data-section="reports"
-              title="Weekly Reports"
-            >
-              <i class="fas fa-clipboard"></i>
-            </div>
-            <div
-              class="content-icon-item"
-              data-section="settings"
-              title="Performance Metrics"
-            >
-              <i class="fas fa-star"></i>
+
+            <!-- Settings Icons -->
+            <div class="icon-group" data-nav="settings">
+              <div
+                class="content-icon-item active"
+                data-action="account-settings"
+                title="Account Settings"
+              >
+                <i class="fas fa-user-cog"></i>
+              </div>
+              <div
+                class="content-icon-item"
+                data-action="security"
+                title="Security"
+              >
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div
+                class="content-icon-item"
+                data-action="appearance"
+                title="Appearance"
+              >
+                <i class="fas fa-palette"></i>
+              </div>
             </div>
           </div>
 
@@ -202,62 +231,6 @@
                   </div>
                   <div class="task-item sub-item">
                     <span>Performance Metrics</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="collapsible-section">
-                <div class="section-header" data-toggle="quarterly-analysis">
-                  <i class="fas fa-eye task-icon"></i>
-                  <span class="task-text">Quarterly Analysis</span>
-                  <i class="fas fa-chevron-down toggle-icon"></i>
-                </div>
-                <div class="section-content collapsed" id="quarterly-analysis">
-                  <div class="task-item sub-item">
-                    <span>Q1 Performance</span>
-                  </div>
-                  <div class="task-item sub-item">
-                    <span>Growth Projections</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Business Intelligence Section -->
-            <div class="task-section">
-              <div class="section-title">Business Intelligence</div>
-
-              <div class="collapsible-section">
-                <div class="section-header" data-toggle="performance-metrics">
-                  <i class="fas fa-clipboard task-icon"></i>
-                  <span class="task-text">Performance Metrics</span>
-                  <i class="fas fa-chevron-down toggle-icon"></i>
-                </div>
-                <div class="section-content collapsed" id="performance-metrics">
-                  <div class="task-item sub-item">
-                    <span>KPI Dashboard</span>
-                  </div>
-                  <div class="task-item sub-item">
-                    <span>Benchmark Analysis</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="collapsible-section">
-                <div class="section-header" data-toggle="predictive-analytics">
-                  <i class="fas fa-chart-line task-icon"></i>
-                  <span class="task-text">Predictive Analytics</span>
-                  <i class="fas fa-chevron-down toggle-icon"></i>
-                </div>
-                <div
-                  class="section-content collapsed"
-                  id="predictive-analytics"
-                >
-                  <div class="task-item sub-item">
-                    <span>Forecast Models</span>
-                  </div>
-                  <div class="task-item sub-item">
-                    <span>Risk Assessment</span>
                   </div>
                 </div>
               </div>
@@ -391,7 +364,11 @@
       </div>
     </div>
 
-    <main class="main-content"></main>
+    <main class="main-content">
+      <div class="mobile-toggle" id="mobileToggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </main>
 
     <script src="script.js"></script>
   </body>
