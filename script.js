@@ -17,7 +17,7 @@ class SidebarManager {
 
     this.isColumn1Expanded = false;
     this.isColumn2Expanded = false;
-    this.currentTheme = "light";
+    this.currentTheme = "dark";
     this.currentNavTarget = "dashboard";
 
     this.init();
